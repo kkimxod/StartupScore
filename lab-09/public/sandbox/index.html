@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Загрузка изображения — StartupScore</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="card">
+  <h1>Загрузка изображения</h1>
+  <p class="hint">JPEG, PNG или WebP, не больше 5 МБ.</p>
+
+  <form id="upload-form" novalidate>
+    <label id="dropzone" class="dropzone" for="file-input">
+      <span class="dropzone-text">Перетащите файл сюда или нажмите, чтобы выбрать</span>
+      <input id="file-input" type="file" name="file" accept="image/jpeg,image/png,image/webp" hidden>
+    </label>
+
+    <div id="preview-wrap" class="preview-wrap" hidden>
+      <img id="preview" alt="Предпросмотр выбранного изображения">
+      <dl class="meta">
+        <dt>Имя</dt><dd id="meta-name">—</dd>
+        <dt>Тип</dt><dd id="meta-type">—</dd>
+        <dt>Размер</dt><dd id="meta-size">—</dd>
+      </dl>
+    </div>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <button id="submit" type="submit" disabled>Загрузить</button>
+  </form>
+
+  <section id="result" class="result" hidden>
+    <h2>Файл сохранён</h2>
+    <img id="result-image" alt="Загруженное изображение">
+    <pre id="result-json"></pre>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
