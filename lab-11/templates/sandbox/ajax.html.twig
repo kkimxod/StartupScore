@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}BizFlow - AJAX{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <link rel="stylesheet" href="/css/sandbox.css">
+    <script src="/js/frontend-basics.js" defer></script>
+{% endblock %}
+
+{% block body %}
+<div class="container" data-turbo="false">
+    <section class="card">
+        <h1>Клиенты: запрос к API</h1>
+
+        <form id="search-form" class="form-grid" action="/api/customers" method="get">
+            <div class="field">
+                <label for="search">Поиск клиента</label>
+                <input id="search" name="search" type="search">
+            </div>
+
+            <div class="actions">
+                <button type="submit" disabled>Загрузить клиентов</button>
+            </div>
+        </form>
+
+        <p id="list-message" class="message" role="status"></p>
+        <ul id="customer-list"></ul>
+    </section>
+
+    <section class="card">
+        <h2>Создание клиента</h2>
+
+        <form
+            id="create-form"
+            class="form-grid"
+            action="/api/customers"
+            method="post"
+            data-csrf-token="{{ csrf_token('ajax_customer_create') }}"
+        >
+            <div class="field">
+                <label for="customer-name">Имя</label>
+                <input id="customer-name" name="name" type="text" required>
+            </div>
+
+            <div class="field">
+                <label for="customer-email">Email</label>
+                <input id="customer-email" name="email" type="email" required>
+            </div>
+
+            <div class="actions">
+                <button type="submit" disabled>Создать клиента</button>
+            </div>
+        </form>
+
+        <p id="create-message" class="message" role="status"></p>
+    </section>
+
+    <noscript>
+        <p>
+            Для этого упражнения включите JavaScript.
+            Обычный интерфейс доступен на странице
+            <a href="/customers">клиентов</a>.
+        </p>
+    </noscript>
+</div>
+{% endblock %}
