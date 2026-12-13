@@ -1,9 +1,0 @@
-nelmio_api_doc:
-    documentation:
-        info:
-            title: StartupScore API
-            description: REST API стартапов, пользователей и отзывов.
-            version: 1.0.0
-    areas:
-        path_patterns:
-            - ^/api(?!/doc$)
