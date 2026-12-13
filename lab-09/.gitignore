@@ -10,3 +10,5 @@
 ###< symfony/framework-bundle ###
 .phpunit.result.cache
 lab-08-tests-setup.zip
+
+*.zip
