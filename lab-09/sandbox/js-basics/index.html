@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BizFlow: JavaScript</title>
+    <script src="app.js" defer></script>
+    <style>
+        body { max-width: 50rem; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; }
+        img { max-width: 100%; max-height: 400px; }
+    </style>
+</head>
+<body>
+    <h1>JavaScript: файлы и JSON</h1>
+
+    <section>
+        <h2>Предпросмотр изображения</h2>
+        <label for="image">Выберите JPEG, PNG или WebP</label>
+        <input id="image" type="file" accept="image/jpeg,image/png,image/webp">
+        <button id="clear" type="button">Очистить</button>
+        <p id="file-message" role="status">Файл не выбран.</p>
+        <img id="preview" alt="Предпросмотр выбранного файла" hidden>
+    </section>
+
+    <section>
+        <h2>Загрузка JSON</h2>
+        <button id="load" type="button">Получить товары</button>
+        <p id="api-message" role="status"></p>
+        <ul id="products"></ul>
+    </section>
+</body>
+</html>

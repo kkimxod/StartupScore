@@ -1,0 +1,7 @@
+{
+  "data": [
+    { "id": 1, "name": "Клавиатура", "priceCents": 125000 },
+    { "id": 2, "name": "Мышь", "priceCents": 75000 },
+    { "id": 3, "name": "Монитор", "priceCents": 3200000 }
+  ]
+}
