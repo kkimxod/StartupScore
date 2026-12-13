@@ -18,6 +18,7 @@ abstract class ApiTestCase extends WebTestCase
     protected function setUp(): void
     {
         $this->client = static::createClient();
+        $this->client->setServerParameter("HTTP_ACCEPT", "application/json");
         $this->em = static::getContainer()->get(EntityManagerInterface::class);
 
         $tool = new SchemaTool($this->em);

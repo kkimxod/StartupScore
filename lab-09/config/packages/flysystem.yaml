@@ -4,3 +4,8 @@ flysystem:
             adapter: 'local'
             options:
                 directory: '%kernel.project_dir%/var/storage/media'
+when@test:
+    flysystem:
+        storages:
+            media.storage:
+                adapter: 'memory'

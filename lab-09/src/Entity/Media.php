@@ -35,6 +35,17 @@ class Media
     #[ORM\Column(type: 'integer', nullable: true)]
     public ?int $height = null;
 
+    #[ORM\Column(type: 'string', length: 64, nullable: true)]
+    public ?string $thumbnailKey = null;
+
+    #[ORM\ManyToOne(targetEntity: Product::class)]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'CASCADE')]
+    public ?Product $product = null;
+
+    #[ORM\ManyToOne(targetEntity: User::class)]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
+    public ?User $uploadedBy = null;
+
     #[ORM\Column(type: 'datetime_immutable')]
     public \DateTimeImmutable $createdAt;
 
