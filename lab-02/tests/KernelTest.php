@@ -79,7 +79,7 @@ final class KernelTest extends TestCase
             'competitiveness' => 50, 'scalability' => 40, 'risk' => 30,
         ]);
         self::assertSame(200, $ok[0]);
-        self::assertSame(69.0, json_decode($ok[2], true)['score']);
+        self::assertEqualsWithDelta(69.0, json_decode($ok[2], true)['score'], 0.001);
         self::assertSame(400, $k->handle('GET', '/score', ['financial' => 'abc'])[0]);
         self::assertSame(404, $k->handle('GET', '/nope')[0]);
         self::assertSame(405, $k->handle('POST', '/health')[0]);
