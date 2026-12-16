@@ -1,0 +1,46 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ startup.name }} — StartupScore{% endblock %}
+
+{% block body %}
+<div class="wrap">
+    <p><a href="{{ path("app_home") }}">&larr; Назад к рейтингу</a></p>
+
+    <h1>{{ startup.name }}</h1>
+    <p>{{ startup.category }} · основан в {{ startup.foundedYear }}</p>
+
+    <div class="score-big">{{ displayScore|number_format(2, ".", "") }}</div>
+    <div class="bar"><div style="width: {{ displayScore >= 10 ? 100 : displayScore * 10 }}%"></div></div>
+
+    <h2>Описание</h2>
+    <p>{{ startup.description }}</p>
+
+    <p>Сайт: <a href="{{ startup.website }}" target="_blank">{{ startup.website }}</a></p>
+    <p>Статус: <strong>{{ startup.status }}</strong></p>
+
+    <h2>Оценки экспертов ({{ reviews|length }})</h2>
+
+    {% if reviews is empty %}
+        <p>Пока нет оценок.</p>
+    {% else %}
+        <table>
+            <thead><tr><th>#</th><th>Оценка</th><th>Комментарий</th><th>Статус</th><th>Дата</th></tr></thead>
+            <tbody>
+            {% for r in reviews %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ r.rating }}/10</td>
+                    <td>{{ r.text }}</td>
+                    <td>{{ r.status }}</td>
+                    <td>{{ r.createdAt|date("d.m.Y") }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    {% if calculatedScore > 0 %}
+        <p>Взвешенный балл по одобренным оценкам: <strong>{{ calculatedScore|number_format(2, ".", "") }}</strong></p>
+    {% endif %}
+</div>
+{% endblock %}

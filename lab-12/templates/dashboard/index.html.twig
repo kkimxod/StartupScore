@@ -1,0 +1,43 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Dashboard — StartupScore{% endblock %}
+
+{% block body %}
+<div class="wrap">
+    <p><a href="{{ path("app_home") }}">&larr; На главную</a></p>
+    <h1>Dashboard</h1>
+
+    <p>Стартапов: <strong>{{ total }}</strong></p>
+    <p>Средний балл: <strong>{{ avg|number_format(2, ".", "") }}</strong></p>
+    <p>Всего оценок: <strong>{{ reviewTotal }}</strong></p>
+
+    <h2>Топ-3 стартапа</h2>
+    <table>
+        <thead><tr><th>#</th><th>Название</th><th>Категория</th><th>Балл</th></tr></thead>
+        <tbody>
+        {% for s in top %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td><a href="{{ path("app_startup_show", {id: s.id}) }}">{{ s.name }}</a></td>
+                <td>{{ s.category }}</td>
+                <td>{{ s.score|number_format(2, ".", "") }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Оценки по статусам</h2>
+    {% if reviewStats is empty %}
+        <p>Оценок пока нет.</p>
+    {% else %}
+        <table>
+            <thead><tr><th>Статус</th><th>Количество</th></tr></thead>
+            <tbody>
+            {% for row in reviewStats %}
+                <tr><td>{{ row.status }}</td><td>{{ row.cnt }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</div>
+{% endblock %}

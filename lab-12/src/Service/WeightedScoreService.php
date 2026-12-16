@@ -1,57 +1,52 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Service;
 
-use App\Entity\Evaluation;
+use App\Entity\Review;
 
-final class WeightedScoreService
+class WeightedScoreService
 {
-    public function calculate(array $items): float
+    /**
+     * S = sum(w_i * s_i) / sum(w_i). При нулевой сумме весов — 0.
+     *
+     * @param float[] $values
+     * @param float[] $weights
+     */
+    public function weightedAverage(array $values, array $weights): float
     {
-        $weightSum = 0.0;
-        $weightedSum = 0.0;
+        $sumWeights = array_sum($weights);
 
-        foreach ($items as $item) {
-            $weight = (float) ($item['weight'] ?? 0.0);
-            $score = (float) ($item['score'] ?? 0.0);
-
-            $weightSum += $weight;
-            $weightedSum += $weight * $score;
-        }
-
-        if ($weightSum <= 0.0) {
+        if ($sumWeights <= 0.0) {
             return 0.0;
         }
 
-        return round($weightedSum / $weightSum, 2);
-    }
-
-    public function calculateForEvaluation(Evaluation $evaluation): float
-    {
-        $items = [];
-
-        foreach ($evaluation->scores as $score) {
-            if ($score->criterion === null) {
-                continue;
-            }
-
-            $items[] = [
-                'weight' => $score->criterion->weight,
-                'score' => $score->score,
-            ];
+        $sum = 0.0;
+        foreach ($values as $i => $value) {
+            $sum += ($weights[$i] ?? 0.0) * $value;
         }
 
-        return $this->calculate($items);
+        return round($sum / $sumWeights, 2);
     }
 
-    public function recalculate(Evaluation $evaluation): float
+    /**
+     * Считает балл стартапа по одобренным оценкам (вес каждой = 1).
+     *
+     * @param Review[] $reviews
+     */
+    public function calculateForReviews(array $reviews): float
     {
-        $total = $this->calculateForEvaluation($evaluation);
+        $values = [];
+        $weights = [];
 
-        $evaluation->totalScore = $total;
-        $evaluation->updatedAt = new \DateTimeImmutable();
+        foreach ($reviews as $review) {
+            if ($review instanceof Review && $review->status === "approved") {
+                $values[] = (float) $review->rating;
+                $weights[] = 1.0;
+            }
+        }
 
-        return $total;
+        return $this->weightedAverage($values, $weights);
     }
 }

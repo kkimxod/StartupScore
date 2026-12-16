@@ -1,0 +1,32 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Симулятор весов — StartupScore{% endblock %}
+
+{% block body %}
+<div class="wrap">
+    <p><a href="{{ path("app_home") }}">&larr; На главную</a></p>
+    <h1>Симулятор весов</h1>
+    <p>Меняйте оценки и веса критериев — итог считается по формуле S = sum(w * s) / sum(w).</p>
+
+    <form method="get">
+        <table>
+            <thead><tr><th>Критерий</th><th>Оценка (0–10)</th><th>Вес</th></tr></thead>
+            <tbody>
+            {% for i, name in criteria %}
+                <tr>
+                    <td>{{ name }}</td>
+                    <td><input type="number" name="scores[]" min="0" max="10" step="0.1" value="{{ scores[i] }}"></td>
+                    <td><input type="number" name="weights[]" min="0" step="1" value="{{ weights[i] }}"></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <button type="submit" name="run" value="1">Рассчитать</button>
+    </form>
+
+    {% if result is not null %}
+        <h2>Итоговый балл: {{ result|number_format(2, ".", "") }}</h2>
+        <div class="bar"><div style="width: {{ result >= 10 ? 100 : result * 10 }}%"></div></div>
+    {% endif %}
+</div>
+{% endblock %}
