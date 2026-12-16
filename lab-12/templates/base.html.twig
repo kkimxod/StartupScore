@@ -18,12 +18,12 @@
             STARTUP<span class="brand-thin">INDEX</span>
         </a>
         <nav class="site-nav">
-            <a href="{{ path('app_home') }}" class="{{ app.request.attributes.get('_route') == 'app_home' ? 'is-active' }}">Overview</a>
-            <a href="{{ path('app_home') }}#startups">Startups</a>
-            <a href="{{ path('app_simulator') }}" class="{{ app.request.attributes.get('_route') == 'app_simulator' ? 'is-active' }}">Evaluation</a>
-            <a href="{{ path('app_dashboard') }}" class="{{ app.request.attributes.get('_route') == 'app_dashboard' ? 'is-active' }}">Analytics</a>
+            <a href="{{ path('app_home') }}" class="{{ app.request.attributes.get('_route') == 'app_home' ? 'is-active' }}">Обзор</a>
+            <a href="{{ path('app_home') }}#startups">Стартапы</a>
+            <a href="{{ path('app_simulator') }}" class="{{ app.request.attributes.get('_route') == 'app_simulator' ? 'is-active' }}">Оценка</a>
+            <a href="{{ path('app_dashboard') }}" class="{{ app.request.attributes.get('_route') == 'app_dashboard' ? 'is-active' }}">Аналитика</a>
         </nav>
-        <a class="header-cta" href="{{ path('app_simulator') }}">Start evaluation</a>
+        <a class="header-cta" href="{{ path('app_simulator') }}">Оценить стартап</a>
     </div>
 </header>
 
@@ -34,7 +34,7 @@
 <footer class="site-footer">
     <div class="footer-inner">
         <span>STARTUP INDEX — investment intelligence system</span>
-        <span class="mono">S = Σ (wᵢ × rᵢ)</span>
+        
     </div>
 </footer>
 {% block javascripts %}{% endblock %}
