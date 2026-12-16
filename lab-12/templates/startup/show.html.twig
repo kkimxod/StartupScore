@@ -1,46 +1,57 @@
 {% extends "base.html.twig" %}
 
-{% block title %}{{ startup.name }} — StartupScore{% endblock %}
+{% block title %}{{ startup.name }} — STARTUP INDEX{% endblock %}
 
 {% block body %}
 <div class="wrap">
-    <p><a href="{{ path("app_home") }}">&larr; Назад к рейтингу</a></p>
+    <p class="eyebrow"><a href="{{ path('app_home') }}">← К каталогу</a></p>
 
-    <h1>{{ startup.name }}</h1>
-    <p>{{ startup.category }} · основан в {{ startup.foundedYear }}</p>
+    <div class="detail-grid">
+        <div>
+            <h1>{{ startup.name }}</h1>
+            <p style="color:var(--grey);font-size:13px;text-transform:uppercase;letter-spacing:.08em">
+                {{ startup.category }} · основан в {{ startup.foundedYear }} · {{ startup.status }}
+            </p>
 
-    <div class="score-big">{{ displayScore|number_format(2, ".", "") }}</div>
-    <div class="bar"><div style="width: {{ displayScore >= 10 ? 100 : displayScore * 10 }}%"></div></div>
+            <h2>Описание</h2>
+            <p>{{ startup.description }}</p>
 
-    <h2>Описание</h2>
-    <p>{{ startup.description }}</p>
+            <p style="margin-top:16px">Сайт: <a href="{{ startup.website }}" target="_blank">{{ startup.website }}</a></p>
 
-    <p>Сайт: <a href="{{ startup.website }}" target="_blank">{{ startup.website }}</a></p>
-    <p>Статус: <strong>{{ startup.status }}</strong></p>
+            <h2>Оценки экспертов ({{ reviews|length }})</h2>
+            {% if reviews is empty %}
+                <p>Пока нет оценок.</p>
+            {% else %}
+                <table>
+                    <thead>
+                        <tr><th>#</th><th>Оценка</th><th>Комментарий</th><th>Статус</th><th>Дата</th></tr>
+                    </thead>
+                    <tbody>
+                    {% for r in reviews %}
+                        <tr>
+                            <td>{{ '%02d'|format(loop.index) }}</td>
+                            <td>{{ r.rating }}/10</td>
+                            <td>{{ r.text }}</td>
+                            <td>{{ r.status }}</td>
+                            <td>{{ r.createdAt|date('d.m.Y') }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+        </div>
 
-    <h2>Оценки экспертов ({{ reviews|length }})</h2>
-
-    {% if reviews is empty %}
-        <p>Пока нет оценок.</p>
-    {% else %}
-        <table>
-            <thead><tr><th>#</th><th>Оценка</th><th>Комментарий</th><th>Статус</th><th>Дата</th></tr></thead>
-            <tbody>
-            {% for r in reviews %}
-                <tr>
-                    <td>{{ loop.index }}</td>
-                    <td>{{ r.rating }}/10</td>
-                    <td>{{ r.text }}</td>
-                    <td>{{ r.status }}</td>
-                    <td>{{ r.createdAt|date("d.m.Y") }}</td>
-                </tr>
-            {% endfor %}
-            </tbody>
-        </table>
-    {% endif %}
-
-    {% if calculatedScore > 0 %}
-        <p>Взвешенный балл по одобренным оценкам: <strong>{{ calculatedScore|number_format(2, ".", "") }}</strong></p>
-    {% endif %}
+        <aside class="panel-score">
+            <p class="label">Инвестиционный индекс</p>
+            <div class="score-big">{{ displayScore|number_format(2, '.', '') }}</div>
+            <div class="bar"><div style="width: {{ displayScore >= 10 ? 100 : displayScore * 10 }}%"></div></div>
+            {% if calculatedScore > 0 %}
+                <p class="meta">Рассчитан по {{ reviews|length }} одобренным оценкам</p>
+            {% else %}
+                <p class="meta">Сохранённый балл стартапа</p>
+            {% endif %}
+            <p class="meta">Метод: взвешенные суммы</p>
+        </aside>
+    </div>
 </div>
 {% endblock %}
